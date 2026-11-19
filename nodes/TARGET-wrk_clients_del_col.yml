@@ -67,20 +67,6 @@ operation:
             transform: ""
       - appliedColumnTests: {}
         columnReference:
-          columnCounter: 1bd8d896-5936-44d7-ac5b-2685f239ab90
-          stepCounter: 7348e569-d005-47f8-a49f-392b6891146d
-        config: {}
-        dataType: STRING
-        description: ""
-        name: region
-        nullable: true
-        sourceColumnReferences:
-          - columnReferences:
-              - columnCounter: bf2e347b-5345-4e13-b401-5e91b03e8a68
-                stepCounter: c3e09175-fe8b-4d29-9f0e-a034200ea738
-            transform: ""
-      - appliedColumnTests: {}
-        columnReference:
           columnCounter: a37c384c-160f-4d63-ac7c-3c735847f3f8
           stepCounter: 7348e569-d005-47f8-a49f-392b6891146d
         config: {}

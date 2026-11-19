@@ -93,6 +93,26 @@ operation:
               - columnCounter: 244cb060-2e29-4fbe-9b66-574ee73b0197
                 stepCounter: c3e09175-fe8b-4d29-9f0e-a034200ea738
             transform: ""
+      - acceptedValues:
+          strictMatch: true
+          values: []
+        appliedColumnTests: {}
+        columnReference:
+          columnCounter: 96125bd8-20c5-46da-8bd3-bc90c30ad33b
+          stepCounter: 42adf372-51e8-4779-b31a-15b2d35fa0e0
+        config: {}
+        dataType: STRING
+        defaultValue: ""
+        description: ""
+        keyColumnType: None
+        name: DUMMY_COL
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: "0"
+                stepCounter: "0"
+            transform: ""
+        systemColumnType: None
     cteString: ""
     enabledColumnTestIDs: []
     sourceMapping:

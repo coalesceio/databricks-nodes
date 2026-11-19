@@ -45,7 +45,7 @@ operation:
         dataType: STRING
         description: ""
         name: client_name
-        nullable: true
+        nullable: false
         sourceColumnReferences:
           - columnReferences:
               - columnCounter: 53350326-2af1-4a49-adc9-245a08aa57ec

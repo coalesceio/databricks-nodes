@@ -42,7 +42,7 @@ operation:
           columnCounter: 7fb19e07-8c2c-4a53-9f2f-8d2ef0a493f6
           stepCounter: 6ef959be-9973-4915-a36f-f3394b9a67d4
         config: {}
-        dataType: STRING
+        dataType: VARCHAR(50)
         description: ""
         name: client_name
         nullable: true

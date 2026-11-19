@@ -44,7 +44,7 @@ operation:
         config: {}
         dataType: STRING
         description: ""
-        name: client_name
+        name: client_full_name
         nullable: true
         sourceColumnReferences:
           - columnReferences:

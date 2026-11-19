@@ -29,7 +29,7 @@ operation:
           stepCounter: 1bac2125-f450-4892-80e1-9f20e7ab4865
         config: {}
         dataType: INT
-        description: ""
+        description: client id column
         name: client_id
         nullable: true
         sourceColumnReferences:
