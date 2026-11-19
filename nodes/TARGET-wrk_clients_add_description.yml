@@ -1,0 +1,116 @@
+fileVersion: 1
+id: 1bac2125-f450-4892-80e1-9f20e7ab4865
+name: wrk_clients_add_description
+operation:
+  config:
+    groupByAll: false
+    insertStrategy: INSERT
+    orderby: false
+    orderbycolumn:
+      items:
+        - {}
+    postSQL: ""
+    preSQL: ""
+    selectDistinct: false
+    testsEnabled: false
+    truncateBefore: true
+  database: ""
+  deployEnabled: true
+  description: ""
+  isMultisource: false
+  locationName: TARGET
+  materializationType: table
+  metadata:
+    appliedNodeTests: []
+    columns:
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 348ee645-b609-4430-91e8-83a8895e60ed
+          stepCounter: 1bac2125-f450-4892-80e1-9f20e7ab4865
+        config: {}
+        dataType: INT
+        description: ""
+        name: client_id
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 7db5ecf4-28de-44e8-a5ba-9922fa8fcfc5
+                stepCounter: c3e09175-fe8b-4d29-9f0e-a034200ea738
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 4ad0a10f-8eeb-446a-beea-992ad0b0596d
+          stepCounter: 1bac2125-f450-4892-80e1-9f20e7ab4865
+        config: {}
+        dataType: STRING
+        description: ""
+        name: client_name
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 53350326-2af1-4a49-adc9-245a08aa57ec
+                stepCounter: c3e09175-fe8b-4d29-9f0e-a034200ea738
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: fd1dc804-32f2-483a-8eea-41370d1249f1
+          stepCounter: 1bac2125-f450-4892-80e1-9f20e7ab4865
+        config: {}
+        dataType: STRING
+        description: ""
+        name: email
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: a1a3c41d-5cfa-4bc2-9261-ad6a9f356038
+                stepCounter: c3e09175-fe8b-4d29-9f0e-a034200ea738
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 5dc27445-58b7-4e78-935e-b77c9ea26a4b
+          stepCounter: 1bac2125-f450-4892-80e1-9f20e7ab4865
+        config: {}
+        dataType: STRING
+        description: ""
+        name: region
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: bf2e347b-5345-4e13-b401-5e91b03e8a68
+                stepCounter: c3e09175-fe8b-4d29-9f0e-a034200ea738
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 22ed8546-55e8-423b-a42f-93a99a6dba73
+          stepCounter: 1bac2125-f450-4892-80e1-9f20e7ab4865
+        config: {}
+        dataType: TIMESTAMP
+        description: ""
+        name: update_time
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 244cb060-2e29-4fbe-9b66-574ee73b0197
+                stepCounter: c3e09175-fe8b-4d29-9f0e-a034200ea738
+            transform: ""
+    cteString: ""
+    enabledColumnTestIDs: []
+    sourceMapping:
+      - aliases:
+          clients: c3e09175-fe8b-4d29-9f0e-a034200ea738
+        customSQL:
+          customSQL: ""
+        dependencies:
+          - locationName: SOURCE
+            nodeName: clients
+        join:
+          joinCondition: FROM {{ ref('SOURCE', 'clients') }} `clients`
+        name: wrk_clients_add_description
+        noLinkRefs: []
+  name: wrk_clients_add_description
+  overrideSQL: false
+  schema: ""
+  sqlType: "363"
+  type: sql
+  version: 1
+type: Node
