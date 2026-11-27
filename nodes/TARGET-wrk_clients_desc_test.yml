@@ -16,7 +16,7 @@ operation:
     truncateBefore: true
   database: ""
   deployEnabled: true
-  description: ""
+  description: client table test
   isMultisource: false
   locationName: TARGET
   materializationType: table
