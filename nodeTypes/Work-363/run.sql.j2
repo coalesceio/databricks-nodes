@@ -39,7 +39,8 @@ does not permit copying or modification for any other purpose.
 	
 	{# == Truncate data before data insertion  == #}
 
-		{% if config.truncateBefore %}
+		{# == truncateBefore defaults to true in definition.yml: truncate when the key is missing from the node YAML == #}
+		{% if config.truncateBefore is not defined or config.truncateBefore is none or config.truncateBefore %}
 	
 			{{ stage('Truncate Stage Table') }}
 			TRUNCATE TABLE {{ ref_no_link(node.location.name, node.name) }}
