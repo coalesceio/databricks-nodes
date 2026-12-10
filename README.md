@@ -363,12 +363,30 @@ The Dimension node type has two configuration groups:
 | **Type 2 Dimension(Enabled for Last Modified Comparison)**|CDC is based on timestamp/ID column chosen above.Change tracking columns are not enabled for this scenario|
 | **Change tracking** | Required column for Type 2 Dimension |
 | **Truncate Before** | Toggle: True/False<br/>This determines whether a table will be overwritten each time a task executes.<br/>**True**:Truncate before data load <br/>**False**: Appends data |
+| **Insert Zero Key Record** | Toggle: True/False<br/>**True**: A default record (zero key record) is merged into the dimension on each run. Its values are set in [Zero Key Record Options](#dimension-zero-key-record-options)<br/>**False**: No zero key record is inserted |
 | **Enable tests** | Toggle: True/False<br/>Determines if tests are enabled |
 | **Distinct** | Toggle: True/False<br/>**True**: Group by All is invisible. DISTINCT data is chosen for processing<br/>**False**: Group by All is visible |
 | **Group by All** | Toggle: True/False<br/>**True**: DISTINCT is invisible. Data is grouped by all columns for processing<br/>**False**: DISTINCT is visible |
 | **Order By** | Toggle: True/False<br/>**True**: Sort column and sort order drop down are visible and are required to form order by clause<br/>**False**: Sort column and sort order drop down are invisible |
 | **Pre-SQL** | SQL to execute before data insert operation |
 | **Post-SQL** | SQL to execute after data insert operation |
+
+##### Dimension Zero Key Record Options
+
+When **Insert Zero Key Record** is enabled, the node merges one default record into the dimension before the data load. Fact rows that have no matching dimension record can point to this record instead of a NULL key. The record is matched on the surrogate key, so it is inserted on the first run and updated on later runs. It is never removed by the soft or hard delete strategies.
+
+These options are available when the node is created as a table.
+
+| **Options** | **Description** | **Default** |
+|---------|-------------|-------------|
+| **Default Surrogate Key Value** | Value of the surrogate key column in the zero key record | `0` |
+| **Default String Value** | Value for string columns (STRING, VARCHAR, CHAR). It is cut to the column length when the column is shorter | `UNKNOWN` |
+| **Default Date Value** | Value for DATE columns, in the format DD-MM-YYYY | `01-01-1900` |
+| **Default Timestamp Value** | Value for TIMESTAMP and TIMESTAMP_NTZ columns, in the format yyyy-MM-dd HH:mm:ss.SSS | `1900-01-01 00:00:00.000` |
+| **Default Boolean Value** | Value for BOOLEAN columns: TRUE or FALSE | `TRUE` |
+| **Advanced Zero Key Record Options** | Toggle: True/False<br/>**True**: Shows the **Custom Zero Key Values** table, where you pick a column and enter its value. These values override the defaults above for the chosen columns. Values for string columns are quoted automatically<br/>**False**: The defaults above are used for all columns | `False` |
+
+If a value option is left blank, or is not set in the node YAML, the default in the table above is used. For example, the zero key record gets `0` as its surrogate key when **Default Surrogate Key Value** is not set.
 
 ##### Dimension View Options
 
