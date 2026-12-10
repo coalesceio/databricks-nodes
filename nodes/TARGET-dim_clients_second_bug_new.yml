@@ -12,10 +12,6 @@ operation:
     insertZeroKey: true
     insertZeroKeyAdvanced: false
     insertZeroKeyBol: "TRUE"
-    insertZeroKeyDate: ""
-    insertZeroKeyStr: ""
-    insertZeroKeySurrogateKey: ""
-    insertZeroKeyTimestamp: ""
     lastModifiedComparison: false
     orderby: false
     orderbycolumn:
