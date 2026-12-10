@@ -13,7 +13,7 @@ operation:
     insertZeroKeyAdvanced: false
     insertZeroKeyBol: "TRUE"
     insertZeroKeyDate: 15-06-2000
-    insertZeroKeyStr: UNKNOWN
+    insertZeroKeyStr: ABC
     insertZeroKeySurrogateKey: "0"
     insertZeroKeyTimestamp: "2001-02-03 04:05:06.000"
     lastModifiedComparison: false
