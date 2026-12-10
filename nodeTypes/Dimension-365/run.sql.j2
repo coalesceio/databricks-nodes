@@ -22,6 +22,14 @@ does not permit copying or modification for any other purpose.
  {% set last_modified_col = config.lastModifiedColumn.name | default('') %}
 {%endif%}
 
+{# == Zero key values: fall back to the definition.yml defaults when the key is missing or empty in the node YAML == #}
+
+{% set zeroKeySurrogateKey = config.insertZeroKeySurrogateKey | default('0', true) %}
+{% set zeroKeyStr = config.insertZeroKeyStr | default('UNKNOWN', true) %}
+{% set zeroKeyDate = config.insertZeroKeyDate | default('01-01-1900', true) %}
+{% set zeroKeyTimestamp = config.insertZeroKeyTimestamp | default('1900-01-01 00:00:00.000', true) %}
+{% set zeroKeyBol = config.insertZeroKeyBol | default('TRUE', true) %}
+
 {%if config.treatNullAsCurrentTimestamp  and 'TIMESTAMP' in (config.lastModifiedColumn.dataType | upper)  %}
      {%set useCurrentTimeStamp = true %}
    {%else%}
@@ -65,7 +73,8 @@ does not permit copying or modification for any other purpose.
 			(SELECT 
 			{% for col in sources[0].columns %}
 				{% set dtparams = col.dataType.partition('(')[-1].rpartition(')')[0].split(',') %}
-				{% if col.isSurrogateKey %} {{config.insertZeroKeySurrogateKey}}
+				{% set baseType = col.dataType.split('(')[0] | trim | upper %}
+				{% if col.isSurrogateKey %} {{ zeroKeySurrogateKey }}
 				{% elif config.insertZeroKeyAdvanced == true and col.name in ns.varColumnNameDefault %}
 					{%- for loopColumn in ns.varColumnNameDefault  -%}
 						{% if col.name ==  loopColumn %}
@@ -79,15 +88,15 @@ does not permit copying or modification for any other purpose.
 				{% elif col.isSystemCurrentFlag %}'Y'
 				{% elif col.isSystemStartDate or col.isSystemEndDate or col.isSystemUpdateDate or col.isSystemCreateDate %}{{ get_source_transform(col) }}
 				{% elif col.isSystemVersion%}1
-				{% elif col.dataType | upper in ('BOOLEAN') %} {{ config.insertZeroKeyBol }}
-				{% elif col.dataType[:3] | upper in ('NUM','INT','DEC','FLO') %}0
-				{% elif col.dataType [:12]| upper in ('TIMESTAMP_LT','TIMESTAMP_NT','TIMESTAMP_TZ') %} '{{config.insertZeroKeyTimestamp}}' ::{{ col.dataType |upper}}																																						 
-				{% elif col.dataType[:4] | upper in ('DATE','TIME') %}CAST(TO_TIMESTAMP( '{{config.insertZeroKeyDate}}', 'dd-mm-yyyy') AS {{ col.dataType }})
+				{% elif col.dataType | upper in ('BOOLEAN') %} {{ zeroKeyBol }}
+				{% elif baseType in ('TINYINT','BYTE','SMALLINT','SHORT','INT','INTEGER','BIGINT','LONG','FLOAT','REAL','DOUBLE','DECIMAL','DEC','NUMERIC','NUMBER') %}0
+				{% elif baseType in ('TIMESTAMP','TIMESTAMP_NTZ','TIMESTAMP_LTZ') %} '{{ zeroKeyTimestamp }}' ::{{ col.dataType |upper}}
+				{% elif baseType == 'DATE' %}CAST(TO_TIMESTAMP( '{{ zeroKeyDate }}', 'dd-MM-yyyy') AS {{ col.dataType }})
 				{% elif col.dataType[:3] | upper in ('VAR','CHA','STR','BIN') %}
-						{% if dtparams[0] and dtparams[0] | int <  config.insertZeroKeyStr | length  %}
-						SUBSTRING('{{config.insertZeroKeyStr}}',1,{{ dtparams[0] }})
+						{% if dtparams[0] and dtparams[0] | int <  zeroKeyStr | length  %}
+						SUBSTRING('{{ zeroKeyStr }}',1,{{ dtparams[0] }})
 						{% else %}
-							'{{config.insertZeroKeyStr}}'
+							'{{ zeroKeyStr }}'
 						{% endif %}
 				{% elif col.nullable %}NULL
 				{% else %}''
@@ -99,7 +108,7 @@ does not permit copying or modification for any other purpose.
 			)AS SOURCE_ZERO
 			ON
 			{%- for col in columns if col.isSurrogateKey %}
-				{{ node.name}}.{{ col.name}} ={{config.insertZeroKeySurrogateKey}}
+				{{ node.name}}.{{ col.name}} ={{ zeroKeySurrogateKey }}
 			{% endfor -%}			
 			WHEN MATCHED THEN UPDATE
 			SET
@@ -402,7 +411,7 @@ does not permit copying or modification for any other purpose.
                             {{ get_source_transform(col) }} IS NULL
                         {% endif %}
                         {% if col.isSurrogateKey and config.insertZeroKey %}
-                           `DIM`.`{{ col.name }}` <> {{config.insertZeroKeySurrogateKey}}
+                           `DIM`.`{{ col.name }}` <> {{ zeroKeySurrogateKey }}
                         {% endif %}
                        
                     {% endfor %}
@@ -713,7 +722,7 @@ does not permit copying or modification for any other purpose.
                             {{ get_source_transform(col) }} IS NULL
                         {% endif %}
                         {% if col.isSurrogateKey and config.insertZeroKey %}
-                           `DIM`.`{{ col.name }}` <> {{config.insertZeroKeySurrogateKey}}
+                           `DIM`.`{{ col.name }}` <> {{ zeroKeySurrogateKey }}
                         {% endif %}
                      {% endfor %} 
                      {% if config.deleteStrategy == "SOFT DELETE" %}

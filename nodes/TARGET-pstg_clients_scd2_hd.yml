@@ -3,7 +3,7 @@ id: 0399fade-26a8-4b1b-8843-1802f4d2cdb6
 name: pstg_clients_scd2_hd
 operation:
   config:
-    deleteStrategy: SOFT DELETE
+    deleteStrategy: HARD DELETE
     groupByAll: false
     insertStrategy: UNION ALL
     lastModifiedComparison: false
@@ -81,6 +81,7 @@ operation:
         config: {}
         dataType: STRING
         description: ""
+        isBusinessKey: true
         name: email
         nullable: true
         sourceColumnReferences:

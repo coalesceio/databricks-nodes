@@ -167,7 +167,7 @@ operation:
         join:
           joinCondition: |-
             FROM {{ ref('FEDS', 'clients') }} `clients`
-            WHERE WHEREKEY = 'D'
+            WHERE `WHEREKEY` = 'D'
         name: fct_clients_hd_lm
         noLinkRefs: []
   name: fct_clients_hd_lm
