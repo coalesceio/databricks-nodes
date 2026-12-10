@@ -388,16 +388,6 @@ These options are available when the node is created as a table.
 
 If a value option is left blank, or is not set in the node YAML, the default in the table above is used. For example, the zero key record gets `0` as its surrogate key when **Default Surrogate Key Value** is not set.
 
-The other columns in the zero key record get these values:
-
-| **Column** | **Value** |
-|---------|-------------|
-| Numeric columns (TINYINT, SMALLINT, INT, BIGINT, FLOAT, DOUBLE, DECIMAL) | `0` |
-| Current flag system column | `Y` |
-| Version system column | `1` |
-| Start, end, create and update date system columns | The column's own transform, for example `CURRENT_TIMESTAMP` |
-| Any other data type | NULL if the column is nullable, otherwise an empty string |
-
 ##### Dimension View Options
 
 ![Work_options_view1](https://github.com/coalesceio/Coalesce-Base-Node-Types/assets/7216836/7881c46e-0424-46ca-9a89-d111b5dbc379)
