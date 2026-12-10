@@ -1,0 +1,101 @@
+fileVersion: 1
+id: 9768932b-42fe-4462-b878-178e78c66f5e
+name: clients
+operation:
+  database: ""
+  deployEnabled: true
+  description: ""
+  locationName: SOURCE
+  metadata:
+    columns:
+      - acceptedValues:
+          strictMatch: true
+          values: []
+        appliedColumnTests: {}
+        columnReference:
+          columnCounter: 57dec5eb-9ef4-4584-a32c-3924d4eac188
+          stepCounter: 9768932b-42fe-4462-b878-178e78c66f5e
+        config: {}
+        dataType: INT
+        defaultValue: ""
+        description: ""
+        name: client_id
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences: []
+            transform: ""
+        transform: ""
+      - acceptedValues:
+          strictMatch: true
+          values: []
+        appliedColumnTests: {}
+        columnReference:
+          columnCounter: f5bd3232-8ac3-4e9d-bdb5-840d13312030
+          stepCounter: 9768932b-42fe-4462-b878-178e78c66f5e
+        config: {}
+        dataType: STRING
+        defaultValue: ""
+        description: ""
+        name: client_name
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences: []
+            transform: ""
+        transform: ""
+      - acceptedValues:
+          strictMatch: true
+          values: []
+        appliedColumnTests: {}
+        columnReference:
+          columnCounter: d97fb2c3-afa7-41d0-93b5-3e8585eb41a0
+          stepCounter: 9768932b-42fe-4462-b878-178e78c66f5e
+        config: {}
+        dataType: STRING
+        defaultValue: ""
+        description: ""
+        name: email
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences: []
+            transform: ""
+        transform: ""
+      - acceptedValues:
+          strictMatch: true
+          values: []
+        appliedColumnTests: {}
+        columnReference:
+          columnCounter: 70caa9aa-2a47-43ae-8d62-27eb13174eef
+          stepCounter: 9768932b-42fe-4462-b878-178e78c66f5e
+        config: {}
+        dataType: STRING
+        defaultValue: ""
+        description: ""
+        name: region
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences: []
+            transform: ""
+        transform: ""
+      - acceptedValues:
+          strictMatch: true
+          values: []
+        appliedColumnTests: {}
+        columnReference:
+          columnCounter: 3710b3ff-a9b6-4344-82ff-8538b2389189
+          stepCounter: 9768932b-42fe-4462-b878-178e78c66f5e
+        config: {}
+        dataType: TIMESTAMP
+        defaultValue: ""
+        description: ""
+        name: update_time
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences: []
+            transform: ""
+        transform: ""
+  name: clients
+  schema: ""
+  sqlType: Source
+  type: sourceInput
+  version: 1
+type: Node
